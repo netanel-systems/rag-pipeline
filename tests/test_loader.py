@@ -3,7 +3,6 @@
 from pathlib import Path
 
 import pytest
-from pytest import MonkeyPatch
 
 from config import LoaderConfig
 from src.loader import DocumentLoader
@@ -46,7 +45,7 @@ class TestDocumentLoader:
         with pytest.raises(ValueError, match="Unsupported file extension"):
             loader.load(doc)
 
-    def test_loads_pdf_file(self, tmp_path: Path, monkeypatch: MonkeyPatch) -> None:
+    def test_loads_pdf_file(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         """PDF loading delegates to PyPDFLoader — stub it to avoid binary fixture."""
         from langchain_core.documents import Document
 

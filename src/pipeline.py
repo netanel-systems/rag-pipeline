@@ -3,6 +3,8 @@
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from openai import APIError, RateLimitError
+
 from config import EmbedderConfig, LoaderConfig, SplitterConfig
 from src.embedder import Embedder
 from src.loader import DocumentLoader
@@ -74,13 +76,13 @@ class Pipeline:
         texts = [chunk.page_content for chunk in chunks]
         try:
             embeddings = self._embedder.embed(texts)
-        except Exception as exc:
+        except (RateLimitError, APIError) as exc:
             result.errors.append(f"Embed failed: {exc}")
             return result
 
         try:
             self._store.add(chunks, embeddings)
-        except Exception as exc:
+        except ValueError as exc:
             result.errors.append(f"Store failed: {exc}")
             return result
 

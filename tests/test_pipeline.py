@@ -5,6 +5,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 from langchain_core.documents import Document
+from openai import RateLimitError
 
 from src.pipeline import Pipeline, PipelineResult
 
@@ -52,7 +53,9 @@ class TestPipeline:
         ):
             MockLoader.return_value.load.return_value = docs
             MockSplitter.return_value.split.return_value = docs
-            MockEmbedder.return_value.embed.side_effect = RuntimeError("API down")
+            MockEmbedder.return_value.embed.side_effect = RateLimitError(
+                "rate limit", response=MagicMock(status_code=429), body={}
+            )
 
             pipeline = Pipeline(persist_directory=str(tmp_path))
             result = pipeline.run(tmp_path / "fake.txt")

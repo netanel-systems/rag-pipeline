@@ -29,7 +29,6 @@ class TestEmbedder:
     def test_retries_on_rate_limit_then_succeeds(self) -> None:
         client = MagicMock()
         expected = [[0.5, 0.6]]
-        mock_request = MagicMock()
         client.embeddings.create.side_effect = [
             RateLimitError("rate limit", response=MagicMock(status_code=429), body={}),
             _make_response(expected),

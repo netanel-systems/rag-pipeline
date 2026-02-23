@@ -7,6 +7,7 @@ from src.pipeline import Pipeline
 
 
 def main() -> None:
+    """Parse CLI arguments and run the RAG ingestion pipeline."""
     parser = argparse.ArgumentParser(
         description="Ingest a document into the Chroma RAG vector store."
     )

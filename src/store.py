@@ -1,5 +1,7 @@
 """Chroma vector store — persists text chunks and their embeddings."""
 
+import uuid
+
 import chromadb
 from langchain_core.documents import Document
 
@@ -34,7 +36,7 @@ class VectorStore:
         if not documents:
             return
 
-        ids = [str(i) for i in range(len(documents))]
+        ids = [str(uuid.uuid4()) for _ in documents]
         texts = [doc.page_content for doc in documents]
         metadatas = [doc.metadata for doc in documents]
 

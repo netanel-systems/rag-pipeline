@@ -18,6 +18,10 @@ class SplitterConfig:
     chunk_overlap: int = 200
 
     def __post_init__(self) -> None:
+        if self.chunk_size <= 0:
+            raise ValueError(f"chunk_size must be positive, got {self.chunk_size}")
+        if self.chunk_overlap < 0:
+            raise ValueError(f"chunk_overlap must be non-negative, got {self.chunk_overlap}")
         if self.chunk_overlap >= self.chunk_size:
             raise ValueError(
                 f"chunk_overlap ({self.chunk_overlap}) must be less than "
@@ -32,3 +36,7 @@ class EmbedderConfig:
     model: str = "text-embedding-3-small"
     max_retries: int = 3
     retry_base_delay: float = 1.0
+
+    def __post_init__(self) -> None:
+        if self.max_retries < 1:
+            raise ValueError(f"max_retries must be at least 1, got {self.max_retries}")

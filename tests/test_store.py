@@ -1,7 +1,7 @@
 """Tests for src/store.py — Chroma persistence and length-mismatch guard."""
 
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 
 import pytest
 from langchain_core.documents import Document
