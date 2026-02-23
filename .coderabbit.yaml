@@ -1,0 +1,83 @@
+# CodeRabbit Configuration for rag-pipeline
+# Netanel Systems — RAG document ingestion pipeline
+# Docs: https://docs.coderabbit.ai/reference/configuration
+
+language: "en-US"
+early_access: true
+enable_free_tier: false
+
+reviews:
+  profile: "assertive"
+
+  request_changes_workflow: true
+  abort_on_close: true
+  fail_commit_status: false
+
+  high_level_summary: true
+  collapse_walkthrough: false
+  review_status: true
+  commit_status: true
+  changed_files_summary: true
+  estimate_code_review_effort: true
+
+  assess_linked_issues: true
+  related_issues: true
+  related_prs: true
+  suggested_labels: true
+  suggested_reviewers: false
+  auto_apply_labels: false
+
+  path_instructions:
+    - path: "**/*.py"
+      instructions: |
+        Check for:
+        - Type annotations on all public methods
+        - Docstrings on all public classes and methods
+        - No bare except clauses
+        - Proper error handling with specific exception types
+        - No hardcoded credentials or API keys
+    - path: "tests/**/*.py"
+      instructions: |
+        Check for:
+        - Test names are descriptive (test_<behavior>_<condition>)
+        - Each test has exactly one assertion goal
+        - Mocks patch the right target (where imported, not where defined)
+        - Edge cases covered (empty input, boundary values)
+    - path: "**/*.md"
+      instructions: "Code blocks must have language identifiers. No sensitive data."
+
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    drafts: false
+    ignore_title_keywords:
+      - "WIP"
+      - "DO NOT REVIEW"
+    base_branches:
+      - "main"
+
+  pre_merge_checks:
+    title:
+      mode: "warning"
+    description:
+      mode: "warning"
+
+  tools:
+    gitleaks:
+      enabled: true
+    markdownlint:
+      enabled: true
+    yamllint:
+      enabled: true
+
+chat:
+  auto_reply: true
+
+knowledge_base:
+  opt_out: false
+  learnings:
+    scope: "global"
+  issues:
+    scope: "auto"
+  pull_requests:
+    scope: "auto"
