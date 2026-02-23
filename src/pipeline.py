@@ -49,7 +49,15 @@ class Pipeline:
         splitter_config: SplitterConfig | None = None,
         embedder_config: EmbedderConfig | None = None,
     ) -> None:
-        """Wire loader, splitter, embedder, and store into a single pipeline."""
+        """Wire loader, splitter, embedder, and store into a single pipeline.
+
+        Args:
+            collection_name: Chroma collection to write into.
+            persist_directory: directory where Chroma persists data.
+            loader_config: optional loader configuration.
+            splitter_config: optional splitter configuration.
+            embedder_config: optional embedder configuration.
+        """
         self._loader = DocumentLoader(loader_config)
         self._splitter = TextSplitter(splitter_config)
         self._embedder = Embedder(embedder_config)
