@@ -14,6 +14,7 @@ class TextSplitter:
     """
 
     def __init__(self, config: SplitterConfig | None = None) -> None:
+        """Initialise the splitter with the given config (or defaults)."""
         self._config = config or SplitterConfig()
         self._splitter = RecursiveCharacterTextSplitter(
             chunk_size=self._config.chunk_size,

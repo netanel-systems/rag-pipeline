@@ -49,6 +49,7 @@ class Pipeline:
         splitter_config: SplitterConfig | None = None,
         embedder_config: EmbedderConfig | None = None,
     ) -> None:
+        """Wire loader, splitter, embedder, and store into a single pipeline."""
         self._loader = DocumentLoader(loader_config)
         self._splitter = TextSplitter(splitter_config)
         self._embedder = Embedder(embedder_config)

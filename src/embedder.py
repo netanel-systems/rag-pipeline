@@ -15,6 +15,7 @@ class Embedder:
     """
 
     def __init__(self, config: EmbedderConfig | None = None, client: OpenAI | None = None) -> None:
+        """Initialise the embedder with config and an optional pre-built OpenAI client."""
         self._config = config or EmbedderConfig()
         self._client = client or OpenAI()
 

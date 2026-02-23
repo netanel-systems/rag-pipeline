@@ -15,6 +15,7 @@ class VectorStore:
     """
 
     def __init__(self, collection_name: str = "documents", persist_directory: str = "./chroma_db") -> None:
+        """Open (or create) a persistent Chroma collection at persist_directory."""
         self._client = chromadb.PersistentClient(path=persist_directory)
         self._collection = self._client.get_or_create_collection(name=collection_name)
 

@@ -18,6 +18,7 @@ class SplitterConfig:
     chunk_overlap: int = 200
 
     def __post_init__(self) -> None:
+        """Validate chunk_size and chunk_overlap constraints."""
         if self.chunk_size <= 0:
             raise ValueError(f"chunk_size must be positive, got {self.chunk_size}")
         if self.chunk_overlap < 0:
@@ -38,5 +39,6 @@ class EmbedderConfig:
     retry_base_delay: float = 1.0
 
     def __post_init__(self) -> None:
+        """Validate that max_retries is at least 1."""
         if self.max_retries < 1:
             raise ValueError(f"max_retries must be at least 1, got {self.max_retries}")

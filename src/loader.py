@@ -17,6 +17,7 @@ class DocumentLoader:
     """
 
     def __init__(self, config: LoaderConfig | None = None) -> None:
+        """Initialise the loader with the given config (or defaults)."""
         self._config = config or LoaderConfig()
 
     def load(self, path: str | Path) -> list[Document]:
