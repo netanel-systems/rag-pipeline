@@ -1,0 +1,33 @@
+# Core RAG framework
+langchain==0.3.25
+langchain-openai==0.3.16
+langchain-community==0.3.24
+langchain-core>=0.3.75,<1.0.0
+langgraph==0.2.74
+
+# Vector database — self-hosted, IP protection
+chromadb==0.6.3
+
+# Retrieval — hybrid search + re-ranking
+sentence-transformers==3.4.1
+rank-bm25==0.2.2
+
+# Document loading — PDF, DOCX, DOC, TXT
+pypdf==5.4.0
+docx2txt==0.8
+
+# API layer
+fastapi==0.115.12
+uvicorn==0.34.0
+
+# Azure OpenAI SDK
+openai==1.75.0
+
+# Config
+python-dotenv==1.1.0
+
+# Token counting (used by LangChain chunker)
+tiktoken==0.9.0
+
+# RAG evaluation — how you measured precision
+ragas==0.2.15

@@ -1,0 +1,19 @@
+# Credentials — NEVER commit these
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# ChromaDB local storage — too large for git
+chroma_db/
+
+# DuPont documents — internal, not for git
+data/
+
+# IDE
+.vscode/
+.idea/
